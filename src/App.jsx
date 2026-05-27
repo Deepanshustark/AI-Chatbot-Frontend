@@ -110,15 +110,17 @@ Rules:
 
       setMessages((prev) => [...prev, aiMessage]);
     } catch (error) {
-      console.log(error.response?.data || error.message);
+  console.log(error.response?.data || error.message);
 
-      const errorMessage = {
-        role: "assistant",
-        content: "⚠️ Error: Unable to get response from AI. Please try again.",
-      };
+  const errorMessage = {
+    role: "assistant",
+    content:
+      error.response?.data?.error ||
+      "⚠️ Error: Unable to get response from AI. Please try again.",
+  };
 
-      setMessages((prev) => [...prev, errorMessage]);
-    } finally {
+  setMessages((prev) => [...prev, errorMessage]);
+} finally {
       setLoading(false);
     }
   }
